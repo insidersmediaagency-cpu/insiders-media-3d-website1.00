@@ -314,18 +314,18 @@ function renderNums() {
 function svcById(id) { return CFG.services.filter(function (s) { return s.id === id; })[0]; }
 function renderServices() {
   $('#homeServices').innerHTML = CFG.services.map(function (s) {
-    return '<article class="card" data-shape="' + s.shape + '" data-sid="' + s.id + '" data-tip="' + esc(s.tip) + '" data-mood="idle"><canvas class="chara" role="img" aria-label="' + esc(s.name) + ' character"></canvas><h3>' + esc(s.name) + '</h3><p>' + esc(s.short) + '</p><a class="go" href="#services-' + s.id + '">Learn more <span>&rarr;</span></a></article>';
+    return '<article class="card" data-shape="' + s.shape + '" data-sid="' + s.id + '" data-tip="' + esc(s.tip) + '" data-mood="idle"><canvas class="chara" role="img" aria-label="' + esc(s.name) + ' character"></canvas><h3>' + esc(s.name) + '</h3><p>' + esc(s.short) + '</p><a class="go" href="/services/' + s.id + '">Learn more <span>&rarr;</span></a></article>';
   }).join('');
-  $('#subnav').innerHTML = CFG.services.map(function (s) { return '<a href="#services-' + s.id + '" data-sid="' + s.id + '">' + esc(s.name) + '</a>'; }).join('');
+  $('#subnav').innerHTML = CFG.services.map(function (s) { return '<a href="/services/' + s.id + '" data-sid="' + s.id + '">' + esc(s.name) + '</a>'; }).join('');
   $('#svcList').innerHTML = CFG.services.map(function (s) {
     var note = (s.id === 'voice-agents' && CFG.outbound_policy_note) ? '<p class="note" style="margin-top:14px">' + esc(CFG.outbound_policy_note) + '</p>' : '';
     return '<article class="svc" id="svc-' + s.id + '" data-sid="' + s.id + '" data-tip="' + esc(s.tip) + '" data-mood="idle">' +
       '<div class="svc-l"><canvas class="chara" data-shape="' + s.shape + '" data-sid="' + s.id + '" role="img" aria-label="' + esc(s.name) + ' character"></canvas><h2 class="h2">' + esc(s.name) + '</h2><p class="problem">' + esc(s.problem) + '</p></div>' +
       '<div class="svc-r"><div><h4>What we build</h4><ul class="ticks">' + s.build.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' + note + '</div>' +
       '<div><h4>Example use cases</h4><ul class="ticks">' + s.use.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div>' +
-      '<div class="full"><div class="tl"><span class="lbl" style="color:var(--muted)">Typical timeline</span><b>' + esc(s.timeline) + '</b></div><a class="btn solid" href="#start" data-track="cta_click_path_a">Start a project</a></div></div></article>';
+      '<div class="full"><div class="tl"><span class="lbl" style="color:var(--muted)">Typical timeline</span><b>' + esc(s.timeline) + '</b></div><a class="btn solid" href="/start" data-track="cta_click_path_a">Start a project</a></div></div></article>';
   }).join('');
-  $('#footSvc').innerHTML = CFG.services.map(function (s) { return '<a href="#services-' + s.id + '">' + esc(s.name) + '</a>'; }).join('');
+  $('#footSvc').innerHTML = CFG.services.map(function (s) { return '<a href="/services/' + s.id + '">' + esc(s.name) + '</a>'; }).join('');
 }
 function renderMisc() {
   $('#industries').innerHTML = CFG.industries.map(function (t) { return '<span class="tag plain">' + esc(t) + '</span>'; }).join('');
@@ -353,10 +353,11 @@ function renderMisc() {
     if (CFG.founder_photo_url) {
       n.classList.add('has-img');
       n.innerHTML = '<img src="' + esc(CFG.founder_photo_url) + '" alt="Adil Nazir, founder of Insiders Media" loading="lazy" decoding="async"><div class="cap"><b>Adil Nazir</b><span>Founder, Insiders Media</span></div>';
+      n.querySelector('img').addEventListener('error', function () { n.classList.remove('has-img'); n.innerHTML = '<span aria-hidden="true">' + p[1] + '</span>'; });
     } else { n.innerHTML = '<span aria-hidden="true">' + p[1] + '</span>'; }
   });
   var by = $('#consBy');
-  if (by && CFG.founder_avatar_url) { $('img', by).src = CFG.founder_avatar_url; by.hidden = false; }
+  if (by && CFG.founder_avatar_url) { var av = $('img', by); av.addEventListener('error', function () { by.hidden = true; }); av.src = CFG.founder_avatar_url; by.hidden = false; }
   if (CFG.outbound_policy_note) { var n = $('#outboundNote'); n.textContent = CFG.outbound_policy_note; n.hidden = false; }
   $$('[data-needs]').forEach(function (s) { if (!(CFG[s.dataset.needs] || []).length) s.hidden = true; });
 }
@@ -390,7 +391,7 @@ function renderVideos() {
   $$('[data-videos]').forEach(function (c) {
     c.innerHTML = card(V[0], true) + '<div class="vcol">' + V.slice(1, 4).map(function (v) { return card(v, false); }).join('') + '</div>';
     if (V.length < 2) c.style.gridTemplateColumns = '1fr';
-    if (c.hasAttribute('data-vcta') && P.cta_title) c.insertAdjacentHTML('beforeend', '<div class="vcta"><div><h3>' + esc(P.cta_title) + '</h3><p>' + esc(tpl(P.cta_sub)) + '</p></div><a class="btn on-paper solid xl" href="#start" data-track="cta_click_path_a">Book a Free Discovery Call</a></div>');
+    if (c.hasAttribute('data-vcta') && P.cta_title) c.insertAdjacentHTML('beforeend', '<div class="vcta"><div><h3>' + esc(P.cta_title) + '</h3><p>' + esc(tpl(P.cta_sub)) + '</p></div><a class="btn on-paper solid xl" href="/start" data-track="cta_click_path_a">Book a Free Discovery Call</a></div>');
   });
   var modal = $('#vmodal'), box = $('#vbox'), back = null;
   var embed = function (u) {
@@ -445,7 +446,7 @@ function finder(react) {
     order.sort(function (a, b) { return score[b] - score[a]; });
     var top = svcById(order[0]);
     out.innerHTML = '<p class="lbl" style="color:var(--muted)">Alex says</p><p style="font-size:clamp(18px,2vw,22px)">Start with <b style="font-weight:500">' + esc(top.name) + '</b>. ' + esc(top.problem) + '</p><div class="res">' +
-      order.slice(0, 3).map(function (id) { var s = svcById(id); return '<a href="#services-' + id + '">' + esc(s.name) + '<span>&rarr;</span></a>'; }).join('') + '</div><p class="fine">Not sure? The free call is where we work it out.</p>';
+      order.slice(0, 3).map(function (id) { var s = svcById(id); return '<a href="/services/' + id + '">' + esc(s.name) + '<span>&rarr;</span></a>'; }).join('') + '</div><p class="fine">Not sure? The free call is where we work it out.</p>';
   };
   chips.addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); sel[b.dataset.id] = on; draw(); react(on ? 'excited' : 'idle'); });
   draw();
@@ -581,7 +582,7 @@ function flowHTML(kind) {
     (paid ? fld('team', 'Team size', sel('team', ['Just me', '2 to 10', '11 to 50', '51 or more'])) : '<div></div>') + '</div>' +
     (paid ? fld('tools', 'Tools you use today <span style="text-transform:none;letter-spacing:0">(optional)</span>', inp('tools', 'text', '', 'CRM, phone system, scheduling, ads')) : '') +
     '<div class="hp" aria-hidden="true"><label>Leave this empty<input name="hp" tabindex="-1" autocomplete="off"></label></div>' +
-    '<div class="actions"><button class="btn solid xl" type="submit">Continue to choose a time</button><span class="fine" style="text-transform:none;letter-spacing:.02em;color:var(--muted)">We use your details only to run this booking. <a href="#privacy" class="link">Privacy</a></span></div>' +
+    '<div class="actions"><button class="btn solid xl" type="submit">Continue to choose a time</button><span class="fine" style="text-transform:none;letter-spacing:.02em;color:var(--muted)">We use your details only to run this booking. <a href="/privacy" class="link">Privacy</a></span></div>' +
     '</form></div>' +
     '<div class="panel" data-step="2" hidden>' +
     '<div><p class="eyebrow" style="margin-bottom:8px"><span class="chk" aria-hidden="true"></span>Step 2</p><h2 class="h2">Choose a day</h2></div>' +
@@ -670,7 +671,7 @@ function bookingFlow(kind) {
       if (r && r.ok) {
         lastBooking = { kind: kind, ref: r.ref || mkRef(), name: d.name, email: d.email, slot: S.slot, tz: TZ, minutes: payload.duration_min, hold_until: paid ? (r.hold_until ? Date.parse(r.hold_until) || Date.now() + C.hold_hours * HR : Date.now() + C.hold_hours * HR) : 0, preview: !!r.preview };
         store('im_booking', JSON.stringify(lastBooking)); track('booking_submitted', { kind: kind }); if (r.preview) rememberPreview(S.slot, paid);
-        init(); location.hash = 'booked-' + kind; return;
+        init(); go('booked-' + kind); return;
       }
       btn.disabled = !S.slot; fe.hidden = false;
       if (r && r.error === 'slot_taken') { fe.textContent = 'That time was just taken by someone else. Please choose another.'; mood('sad', 1600); loadSlots(); }
@@ -807,10 +808,43 @@ $$('[data-wake="foot"]').forEach(function (b) { b.addEventListener('pointerenter
 
 /* router */
 var views = $$('[data-view]'), navs = $$('[data-nav]'), heroIn = true;
+var HASHMODE = CFG.routing === 'hash';
+var ROUTES = {}; views.forEach(function (x) { ROUTES[x.dataset.view] = 1; });
+function isKey(k) { return !!(ROUTES[k] || k.indexOf('services-') === 0 || k === 'cons-book' || k === 'book-discovery'); }
+function keyFromPath(p) {
+  p = p.replace(/^\/+|\/+$/g, '');
+  if (!p) return 'home';
+  var a = p.split('/');
+  if (a[0] === 'services' && a[1] && a.length === 2) return 'services-' + a[1];
+  return a.length === 1 ? a[0] : '';
+}
+function pathFor(k) {
+  if (k === 'home') return '/';
+  if (k === 'book-discovery') return '/start';
+  if (k === 'cons-book') return '/consultation';
+  if (k.indexOf('services-') === 0) return '/services/' + k.slice(9);
+  return '/' + k;
+}
+function go(k, replace) {
+  if (HASHMODE) { if (replace) location.replace('#' + k); else location.hash = k; return; }
+  try { history[replace ? 'replaceState' : 'pushState']({}, '', pathFor(k) + location.search + (k === 'cons-book' ? '#cons-book' : '')); }
+  catch (e) { location.hash = k; return; }
+  route();
+}
+function currentKey() {
+  var lh = location.hash.slice(1);
+  if (HASHMODE) return lh || 'home';
+  if (lh && lh !== 'main' && isKey(lh)) {
+    if (lh === 'cons-book' && keyFromPath(location.pathname) === 'consultation') return 'cons-book';
+    try { history.replaceState({}, '', pathFor(lh) + location.search + (lh === 'cons-book' ? '#cons-book' : '')); } catch (e) { return lh; }
+    return lh === 'book-discovery' ? 'start' : lh;
+  }
+  return keyFromPath(location.pathname) || 'home';
+}
 function route() {
-  var h = (location.hash || '#home').slice(1), name, anchor = null;
+  var h = currentKey(), name, anchor = null;
   if (h === 'book-discovery') h = 'start';
-  if (h.indexOf('booked-') === 0 && (!lastBooking || lastBooking.kind !== h.slice(7))) { location.hash = h.slice(7) === 'consultation' ? 'book-consultation' : 'start'; return; }
+  if (h.indexOf('booked-') === 0 && (!lastBooking || lastBooking.kind !== h.slice(7))) { go(h.slice(7) === 'consultation' ? 'book-consultation' : 'start', true); return; }
   name = h;
   if (h.indexOf('services-') === 0) { name = 'services'; anchor = 'svc-' + h.slice(9); }
   if (h === 'cons-book') { name = 'consultation'; anchor = 'cons-book'; }
@@ -827,7 +861,21 @@ function route() {
   track('page_view', { view: name }); updateDock(); focusEl = null; later(pickFocus, 120);
 }
 function updateDock() { $('#dock').hidden = (cur === 'home' && heroIn); }
-addEventListener('hashchange', route);
+addEventListener('popstate', route);
+addEventListener('hashchange', function () { if (location.hash !== '#main') route(); });
+document.addEventListener('click', function (e) {
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+  var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+  if (u.origin !== location.origin || /^\/(api|assets)\//.test(u.pathname) || /\.[a-z0-9]+$/i.test(u.pathname)) return;
+  var k = keyFromPath(u.pathname); if (!k || !isKey(k)) return;
+  e.preventDefault();
+  if (HASHMODE) { location.hash = k; return; }
+  var same = u.pathname.replace(/\/+$/, '') === location.pathname.replace(/\/+$/, '');
+  try { history[same ? 'replaceState' : 'pushState']({}, '', u.pathname + location.search + u.hash); } catch (x) { location.hash = k; return; }
+  route();
+});
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(function (en) { heroIn = en[0].isIntersecting; updateDock(); }, { threshold: .15 }).observe($('.hero'));
   var svcIO = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { $$('#subnav a').forEach(function (a) { a.classList.toggle('on', 'svc-' + a.dataset.sid === x.target.id); }); } }); }, { rootMargin: '-30% 0px -60% 0px' });
