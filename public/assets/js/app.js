@@ -336,15 +336,27 @@ function renderMisc() {
   $('#agenda').innerHTML = CFG.agenda.map(function (a, i) { return '<li><span class="n">0' + (i + 1) + '</span><div><span class="lbl">' + esc(a.time) + '</span><h3>' + esc(a.title) + '</h3><p>' + esc(a.desc || '') + '</p></div></li>'; }).join('');
   $('#sheet').innerHTML = CFG.deliverables.map(function (d, i) { return '<li><i>0' + (i + 1) + '</i><b>' + esc(d.title) + '</b><span>' + esc(d.text) + '</span></li>'; }).join('');
   $('#priceList').innerHTML = CFG.price_includes.map(function (t) { return '<li>' + esc(tpl(t)) + '</li>'; }).join('');
-  var soc = { linkedin: 'LinkedIn', instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook' }, h = '';
-  Object.keys(soc).forEach(function (k) { if (CFG.socials[k]) h += '<a href="' + esc(CFG.socials[k]) + '" target="_blank" rel="noopener">' + soc[k] + '</a>'; });
-  $('#footSoc').insertAdjacentHTML('afterbegin', h);
+  var SOC_NAME = { instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn', tiktok: 'TikTok' }, SOC_ICON = {
+    instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/>',
+    facebook: '<path d="M14.5 3.5h-2A3.8 3.8 0 0 0 8.7 7.3V10H6.2v3.5h2.5v7h3.6v-7h2.5l.6-3.5h-3.1V7.6c0-.6.3-.9.9-.9h2.1z"/>',
+    linkedin: '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V17M12 17v-6.5M12 13.6c0-2 1.2-3.1 2.8-3.1s2.7 1.1 2.7 3.4V17"/><circle cx="8" cy="7.6" r=".95" fill="currentColor" stroke="none"/>',
+    tiktok: '<path d="M14 4v10.4a3.6 3.6 0 1 1-3.6-3.6M14 4c.3 2.3 1.9 3.9 4.3 4.1"/>'
+  }, socHtml = '';
+  ['instagram', 'facebook', 'linkedin', 'tiktok'].forEach(function (k) {
+    if (CFG.socials[k]) socHtml += '<a href="' + esc(CFG.socials[k]) + '" target="_blank" rel="noopener" aria-label="' + SOC_NAME[k] + ' (opens in a new tab)" title="' + SOC_NAME[k] + '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + SOC_ICON[k] + '</svg></a>';
+  });
+  if (socHtml) $('#footSoc').insertAdjacentHTML('beforeend', '<div class="soc">' + socHtml + '</div>');
   $('#consLink').hidden = !CFG.flags.show_consultation_footer_link;
   $$('[data-flag]').forEach(function (n) { if (!CFG.flags[n.dataset.flag]) n.hidden = true; });
   [['founderPhoto', 'AN'], ['consPhoto', 'AN']].forEach(function (p) {
     var n = document.getElementById(p[0]);
-    n.innerHTML = CFG.founder_photo_url ? '<img src="' + esc(CFG.founder_photo_url) + '" alt="Adil Nazir">' : '<span aria-hidden="true">' + p[1] + '</span>';
+    if (CFG.founder_photo_url) {
+      n.classList.add('has-img');
+      n.innerHTML = '<img src="' + esc(CFG.founder_photo_url) + '" alt="Adil Nazir, founder of Insiders Media" loading="lazy" decoding="async"><div class="cap"><b>Adil Nazir</b><span>Founder, Insiders Media</span></div>';
+    } else { n.innerHTML = '<span aria-hidden="true">' + p[1] + '</span>'; }
   });
+  var by = $('#consBy');
+  if (by && CFG.founder_avatar_url) { $('img', by).src = CFG.founder_avatar_url; by.hidden = false; }
   if (CFG.outbound_policy_note) { var n = $('#outboundNote'); n.textContent = CFG.outbound_policy_note; n.hidden = false; }
   $$('[data-needs]').forEach(function (s) { if (!(CFG[s.dataset.needs] || []).length) s.hidden = true; });
 }

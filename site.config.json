@@ -233,12 +233,13 @@
   ],
   "_video_format": "{ \"video_url\": \"\", \"poster_url\": \"\", \"name\": \"\", \"role\": \"\", \"company\": \"\", \"result_chip\": \"\", \"duration\": \"\" }. YouTube, Vimeo, Loom or MP4. Empty video_url shows a poster with a Story label and is not clickable.",
   "outbound_policy_note": "",
-  "founder_photo_url": "",
+  "founder_photo_url": "/assets/img/adil-nazir.jpg",
+  "founder_avatar_url": "/assets/img/adil-nazir-avatar.jpg",
   "socials": {
-    "linkedin": "",
-    "instagram": "",
+    "linkedin": "https://www.linkedin.com/company/insiders-media",
+    "instagram": "https://www.instagram.com/insiders.media/",
     "tiktok": "",
-    "facebook": ""
+    "facebook": "https://www.facebook.com/profile.php?id=61563594477614"
   },
   "industries": [
     "Medical and dental clinics",

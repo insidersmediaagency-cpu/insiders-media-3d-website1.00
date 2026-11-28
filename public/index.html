@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>(function(){var t="dark";try{var v=localStorage.getItem("im_theme");if(v==="light"||v==="dark")t=v}catch(e){}document.documentElement.setAttribute("data-theme",t);if(t==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f3f4f6")}})()</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=DM+Sans:wght@300;400;500&family=Michroma&display=swap">
-<link rel="stylesheet" href="/assets/css/main.css?v=2">
+<link rel="stylesheet" href="/assets/css/main.css?v=3">
 </head>
 <body>
 
@@ -405,6 +405,7 @@
         <a class="btn solid xl" href="#book-consultation" data-track="cta_click_path_b">Reserve my consultation</a>
         <a class="link" href="#start" data-track="cta_click_path_a">Prefer to talk first? Free discovery call</a>
       </div>
+      <div class="byline" id="consBy" hidden><img alt="" width="44" height="44" decoding="async"><p><b>Adil Nazir, founder</b><span>You speak with him, not a sales rep.</span></p></div>
     </div>
     <canvas class="chara" id="cons-alex" role="img" aria-label="Alex mapping a business process and finding the bottleneck"></canvas>
   </section>
@@ -450,7 +451,7 @@
 
   <section aria-labelledby="h-c5" data-tip="You speak with the founder." data-mood="happy">
     <div class="two">
-      <div class="photo" id="consPhoto" role="img" aria-label="Adil Nazir, founder" style="max-width:300px"></div>
+      <div class="photo" id="consPhoto" role="img" aria-label="Adil Nazir, founder"></div>
       <div class="stack" style="gap:20px">
         <div><p class="eyebrow"><span class="chk" aria-hidden="true"></span>Your consultant</p><h2 class="big" id="h-c5" style="font-size:clamp(2rem,5vw,3.6rem)">You speak with Adil. Not a sales rep.</h2></div>
         <p class="lede">Adil combines behavioral psychology with AI engineering. He has consulted {{brand.businesses_consulted}} businesses since {{brand.consulting_since}}.</p>
@@ -594,6 +595,6 @@
 </div>
 
 <script src="/assets/js/site.config.js"></script>
-<script src="/assets/js/app.js?v=2"></script>
+<script src="/assets/js/app.js?v=3"></script>
 </body>
 </html>
