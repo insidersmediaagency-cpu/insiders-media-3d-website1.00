@@ -91,3 +91,11 @@ Open http://localhost:3000. Emails are printed instead of sent and bookings are 
 
 Open your GitHub repository main page. These must be listed at the TOP level: `api`, `public`, `scripts`, `package.json`, `vercel.json`, `site.config.json`.
 If you instead see one folder (for example `insiders-media`) containing them, either move the contents up one level, or in Vercel go to Settings > General > Root Directory and enter that folder name, then redeploy.
+
+## Light and dark theme
+
+A sun/moon button in the header switches between dark and light. The visitor's choice is saved in their browser (`im_theme`). First-time visitors see dark, the brand default. To change the default, edit `var t="dark"` in the small script in the `<head>` of `public/index.html`. Colors for both themes are variables at the top of `public/assets/css/main.css` (`:root` for dark, `:root[data-theme="light"]` for light). Alex's scenes read their colors in `palette()` in `public/assets/js/app.js`.
+
+## Page addresses
+
+The site uses clean addresses: `/services`, `/results`, `/about`, `/contact`, `/consultation`, `/start`, `/book-consultation`, `/services/voice-agents`, and so on. `vercel.json` has a rewrite that serves `index.html` for every address that is not a file or `/api`, and the script in `public/assets/js/app.js` shows the right page. Old links with a `#` (for example `/#consultation`) redirect to the clean address. `public/sitemap.xml` lists the main pages.
